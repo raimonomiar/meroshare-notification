@@ -134,7 +134,7 @@ async function sendEmail(scrips) {
         dotenv.config();
     }
     const token = await login();
-    console.log("Retrieved token:", token);
+    console.log(token ? "Login succeeded." : "Login returned no token.");
     var scrips = await fetchApplicableIssues(token);
     await sendEmail(scrips);
 })();
